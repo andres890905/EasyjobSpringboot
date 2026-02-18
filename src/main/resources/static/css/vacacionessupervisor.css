@@ -1,0 +1,679 @@
+/* ==========================================
+   GESTIÓN DE VACACIONES - ESTILO PROFESIONAL
+   ========================================== */
+
+.vacaciones-supervisor-container {
+    background: linear-gradient(135deg, rgb(228, 252, 251) 0%, rgb(200, 249, 253) 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    height: auto;
+    width: 100%;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    padding: 20px 0px 0px 0px;
+    position: relative;
+    zoom: 0.8;
+}
+
+/* Efecto de patrón adicional para más estilo */
+.vacaciones-supervisor-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+	radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+	radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+/* ==========================================
+   ENCABEZADO
+   ========================================== */
+
+.vacaciones-supervisor-container .header-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    padding: 0 15px;
+}
+
+.vacaciones-supervisor-container .header-section h2 {
+	background: linear-gradient(135deg, rgb(0, 0, 0) 0%, #357abd 100%);
+	       -webkit-background-clip: text;
+	       -webkit-text-fill-color: transparent;
+	       background-clip: text;
+	       
+	       font-weight: 800;
+	       font-size: 2rem;
+	       margin-bottom: 1.5rem;
+	       display: flex;
+	       align-items: center;
+	       gap: 18px;
+	       letter-spacing: -0.5px;
+	       position: relative;
+	       padding-bottom: 1.5rem;
+	       border-bottom: 3px solid transparent;
+	       border-image: linear-gradient(90deg, #16a085, #27ae60, transparent) 1;
+}
+
+.vacaciones-supervisor-container .header-section h2 i {
+	background: linear-gradient(135deg, rgb(0, 128, 255) 0%, rgb(0, 0, 128) 100%);
+	      -webkit-background-clip: initial;
+	      -webkit-text-fill-color: white;
+	      background-clip: initial;
+	      
+	      width: 65px;
+	      height: 65px;
+	      display: flex;
+	      align-items: center;
+	      justify-content: center;
+	      border-radius: 50%;
+	      font-size: 2rem;
+	      box-shadow: 
+	          0 8px 20px rgb(0, 255, 128),
+	          0 3px 8px rgba(0, 0, 0, 0.1);
+	      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+	      border: 3px solid rgba(255, 255, 255, 0.3);
+}
+
+.btn-refrescar {
+    background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+    border: none;
+    color: white;
+    padding: 0.6rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 500;
+    box-shadow: 0 4px 15px rgba(243, 156, 18, 0.3);
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-refrescar:hover {
+    background: linear-gradient(135deg, #e67e22 0%, #f39c12 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(243, 156, 18, 0.4);
+    color: white;
+}
+
+.btn-refrescar i {
+    transition: transform 0.3s ease;
+}
+
+.btn-refrescar:hover i {
+    transform: rotate(180deg);
+}
+
+/* ==========================================
+   ESTADÍSTICAS CARDS
+   ========================================== */
+
+.estadisticas-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+    padding: 0 15px;
+}
+
+.stat-card {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+.stat-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: white;
+}
+
+.stat-card:nth-child(1) .stat-icon {
+    background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+}
+
+.stat-card:nth-child(2) .stat-icon {
+    background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+}
+
+.stat-card:nth-child(3) .stat-icon {
+    background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+}
+
+.stat-card:nth-child(4) .stat-icon {
+    background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+}
+
+.stat-info h3 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin: 0;
+    color: #2c3e50;
+}
+
+.stat-info p {
+    margin: 0;
+    color: #718096;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* ==========================================
+   FILTROS
+   ========================================== */
+
+.filtros-section {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+    margin-left: 15px;
+    margin-right: 15px;
+}
+
+.filtro-grupo {
+    flex: 1;
+    min-width: 250px;
+}
+
+.filtro-grupo label {
+    display: block;
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.filtro-grupo label i {
+    color: #f39c12;
+    margin-right: 5px;
+}
+
+.filtro-select,
+.buscar-input {
+    width: 100%;
+    padding: 0.75rem;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+}
+
+.filtro-select:focus,
+.buscar-input:focus {
+    border-color: #f39c12;
+    box-shadow: 0 0 0 3px rgba(243, 156, 18, 0.1);
+    outline: none;
+}
+
+/* ==========================================
+   TABLA
+   ========================================== */
+
+.tabla-container {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    overflow-x: auto;
+    margin: 0 15px 2rem 15px;
+}
+
+.tabla-vacaciones {
+    width: 100%;
+    min-width: 1200px;
+    margin: 0;
+    border-collapse: collapse;
+}
+
+.tabla-vacaciones thead {
+    background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.tabla-vacaciones thead th {
+    color: white;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+    border: none;
+    padding: 1rem;
+    white-space: nowrap;
+}
+
+/* Ancho específico para cada columna */
+.tabla-vacaciones thead th:nth-child(1) { width: 15%; min-width: 150px; }
+.tabla-vacaciones thead th:nth-child(2) { width: 12%; min-width: 120px; }
+.tabla-vacaciones thead th:nth-child(3) { width: 12%; min-width: 120px; }
+.tabla-vacaciones thead th:nth-child(4) { width: 8%; min-width: 80px; }
+.tabla-vacaciones thead th:nth-child(5) { width: 12%; min-width: 120px; }
+.tabla-vacaciones thead th:nth-child(6) { width: 10%; min-width: 100px; }
+.tabla-vacaciones thead th:nth-child(7) { width: 18%; min-width: 180px; }
+
+.tabla-vacaciones tbody tr {
+    transition: all 0.3s ease;
+    border-bottom: 1px solid #f0f4f8;
+}
+
+.tabla-vacaciones tbody tr:hover {
+    background: #fef9e7;
+    box-shadow: 0 4px 15px rgba(243, 156, 18, 0.1);
+}
+
+.tabla-vacaciones tbody td {
+    vertical-align: middle;
+    padding: 1rem;
+    color: #2c3e50;
+}
+
+/* ==========================================
+   BADGES DE ESTADO
+   ========================================== */
+
+.estado-badge-vac {
+    padding: 0.5rem 1rem;
+    font-weight: 600;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+    display: inline-block;
+}
+
+.estado-vac-pendiente {
+    background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+    color: white;
+}
+
+.estado-vac-aprobado {
+    background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+    color: white;
+}
+
+.estado-vac-rechazado {
+    background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+    color: white;
+}
+
+/* ==========================================
+   BOTONES DE ACCIÓN
+   ========================================== */
+
+.acciones-cell-vac {
+    padding: 0.5rem !important;
+}
+
+.btn-group-vacaciones {
+    display: flex;
+    gap: 6px;
+    flex-wrap: nowrap;
+    justify-content: center;
+}
+
+.btn-accion-vac {
+    padding: 0.5rem 0.8rem;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+}
+
+.btn-aprobar-vac {
+    background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+    color: white;
+}
+
+.btn-aprobar-vac:hover {
+    background: linear-gradient(135deg, #229954 0%, #1e8449 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(39, 174, 96, 0.3);
+}
+
+.btn-rechazar-vac {
+    background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+    color: white;
+}
+
+.btn-rechazar-vac:hover {
+    background: linear-gradient(135deg, #c0392b 0%, #a93226 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(231, 76, 60, 0.3);
+}
+
+.btn-pendiente-vac {
+    background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+    color: white;
+}
+
+.btn-pendiente-vac:hover {
+    background: linear-gradient(135deg, #e67e22 0%, #d68910 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(243, 156, 18, 0.3);
+}
+
+.btn-ver-vac {
+    background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+    color: white;
+}
+
+.btn-ver-vac:hover {
+    background: linear-gradient(135deg, #2980b9 0%, #21618c 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(52, 152, 219, 0.3);
+}
+
+/* ==========================================
+   MODAL
+   ========================================== */
+
+.modal-vacaciones-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 10000;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(5px);
+}
+
+.modal-vacaciones-content {
+    background: white;
+    border-radius: 16px;
+    width: 90%;
+    max-width: 600px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    position: relative;
+    animation: modalSlideIn 0.3s ease;
+}
+
+@keyframes modalSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.close-modal-vacaciones {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 2rem;
+    color: white;
+    cursor: pointer;
+    z-index: 1;
+    transition: all 0.3s ease;
+}
+
+.close-modal-vacaciones:hover {
+    transform: rotate(90deg);
+    color: #f0f0f0;
+}
+
+.detalle-vacacion-modal {
+    padding: 2rem;
+}
+
+.detalle-vacacion-modal h3 {
+    background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+    color: white;
+    padding: 1.5rem;
+    margin: -2rem -2rem 2rem -2rem;
+    border-radius: 16px 16px 0 0;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.info-grid-vacaciones {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.info-item-vac {
+    padding: 1rem;
+    background: #f8f9fa;
+    border-radius: 8px;
+    border-left: 4px solid #f39c12;
+}
+
+.info-item-vac label {
+    display: block;
+    font-weight: 600;
+    color: #718096;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.5rem;
+}
+
+.info-item-vac span,
+.info-item-vac p {
+    color: #2c3e50;
+    font-size: 1rem;
+    font-weight: 500;
+    margin: 0;
+}
+
+.info-item-vac.full-width-vac {
+    grid-column: 1 / -1;
+}
+
+.acciones-modal-vac {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 2px solid #e2e8f0;
+    flex-wrap: wrap;
+}
+
+.btn-modal-vac {
+    padding: 0.7rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-modal-aprobar {
+    background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+    color: white;
+}
+
+.btn-modal-aprobar:hover {
+    background: linear-gradient(135deg, #229954 0%, #1e8449 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(39, 174, 96, 0.3);
+}
+
+.btn-modal-rechazar {
+    background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+    color: white;
+}
+
+.btn-modal-rechazar:hover {
+    background: linear-gradient(135deg, #c0392b 0%, #a93226 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(231, 76, 60, 0.3);
+}
+
+.btn-modal-pendiente {
+    background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+    color: white;
+}
+
+.btn-modal-pendiente:hover {
+    background: linear-gradient(135deg, #e67e22 0%, #d68910 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(243, 156, 18, 0.3);
+}
+
+.btn-modal-cerrar {
+    background: linear-gradient(135deg, #95a5a6 0%, #7f8c8d 100%);
+    color: white;
+}
+
+.btn-modal-cerrar:hover {
+    background: linear-gradient(135deg, #7f8c8d 0%, #626a6c 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(127, 140, 141, 0.3);
+}
+
+/* ==========================================
+   NOTIFICACIONES
+   ========================================== */
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideOutRight {
+    from {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+}
+
+/* ==========================================
+   SCROLL PERSONALIZADO
+   ========================================== */
+
+.tabla-container::-webkit-scrollbar {
+    height: 10px;
+    width: 10px;
+}
+
+.tabla-container::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 10px;
+}
+
+.tabla-container::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+    border-radius: 10px;
+}
+
+.tabla-container::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #e67e22 0%, #f39c12 100%);
+}
+
+.modal-vacaciones-content::-webkit-scrollbar {
+    width: 8px;
+}
+
+.modal-vacaciones-content::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+
+.modal-vacaciones-content::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+    border-radius: 10px;
+}
+
+/* ==========================================
+   RESPONSIVE
+   ========================================== */
+
+@media (max-width: 992px) {
+    .tabla-vacaciones {
+        min-width: 1000px;
+    }
+}
+
+@media (max-width: 768px) {
+    .vacaciones-supervisor-container {
+        zoom: 0.7;
+    }
+    
+    .header-section {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+    }
+    
+    .estadisticas-cards {
+        grid-template-columns: 1fr;
+    }
+    
+    .filtros-section {
+        flex-direction: column;
+    }
+    
+    .btn-group-vacaciones {
+        flex-wrap: wrap;
+    }
+    
+    .tabla-vacaciones {
+        font-size: 0.85rem;
+    }
+    
+    .acciones-modal-vac {
+        flex-direction: column;
+    }
+    
+    .btn-modal-vac {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 576px) {
+    .vacaciones-supervisor-container {
+        zoom: 0.6;
+    }
+}

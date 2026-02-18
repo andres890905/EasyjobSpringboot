@@ -1424,6 +1424,12 @@ document.addEventListener('DOMContentLoaded', () => {
     ReportesModule.init();
     console.log('Módulo de reportes inicializado');
   }
-
+	
+  // Inicializar módulo de documentos
+   if (typeof DocumentosModule !== 'undefined' && !DocumentosModule.inicializado) {
+     DocumentosModule.init();
+     console.log('Módulo de Documentos inicializado');
+   }
+  
   console.log('Aplicación inicializada correctamente');
 });

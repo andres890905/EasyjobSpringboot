@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+   
+</head>
+<body>
+    <div th:fragment="horariossupervisor-fragment" class="gestion-horarios">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="title"><i class="fas fa-calendar-alt"></i>Gestión de Horarios
+        </h2>
+        
+      </div>
+		
+      <!-- ===== Card de Búsqueda y Asignación MEJORADO ===== -->
+      <div class="card card-custom search-card p-4 mb-4 shadow-sm">
+        <h4 class="mb-3">
+          Asignar Nuevo Horario
+        </h4>
+        <p class="mb-4" style="opacity: 0.9;">
+          Busque al empleado por su cédula para asignarle un horario de trabajo
+        </p>
+
+        <form id="formBuscarHorario">
+          <div class="row g-3">
+            <div class="col-md-8">
+              <label for="idHorarioEmpleado" class="form-label" style="color: white;">
+                <i class="fas fa-id-card me-1"></i>Cédula del Empleado *
+              </label>
+              <div class="search-input-wrapper">
+                <i class="fas fa-search search-input-icon"></i>
+                <input 
+                  type="number" 
+                  class="form-control form-control-lg" 
+                  id="idHorarioEmpleado" 
+                  placeholder="Ej: 1001234567" 
+                  required 
+                />
+              </div>
+              <small style="color: rgba(255,255,255,0.8); display: block; margin-top: 8px;">
+                <i class="fas fa-info-circle me-1"></i>Ingrese el número de cédula completo
+              </small>
+            </div>
+
+            <div class="col-md-4 d-flex align-items-end">
+              <button type="submit" class="btn btn-search btn-lg w-100">
+                <i class="fas fa-search me-2"></i>Buscar Empleado
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <!-- ===== Resultado de Búsqueda y Formulario de Asignación ===== -->
+      <div id="resultadoHorario" style="display: none;"></div>
+
+      <!-- ===== Filtros ===== -->
+	  <div class="card card-custom filters-card p-4 mb-4">
+	    <h5 class="mb-3">
+	      <i class="fas fa-filter me-2"></i>Filtrar Horarios
+	    </h5>
+	    <div class="row g-3">
+	      <!-- ID del empleado -->
+	      <div class="col-md-4">
+	        <label class="form-label" id="tipoIdLabel">Cedula Empleado</label>
+			<input 
+			  type="text" 
+			  id="filtroIdUsuario" 
+			  name="filtroIdUsuario"
+			  class="form-control"
+			  placeholder="Ingrese Cédula"
+			  inputmode="numeric"
+			  pattern="[0-9]+"
+			  title="La cédula debe contener solo números"
+			  oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+			>
+
+			<div class="text-danger mt-1" id="mensajeCedula" style="display:none;">
+			  La cédula debe contener solo números.
+			</div>
+
+	      </div>
+
+	      <!-- Año -->
+	      <div class="col-md-3">
+	        <label class="form-label">Año</label>
+	        <input type="number" id="filtroYear" class="form-control" value="2024" min="2020" max="2030">
+	      </div>
+
+	      <!-- Mes -->
+	      <div class="col-md-3">
+	        <label class="form-label">Mes</label>
+	        <select id="filtroMonth" class="form-select">
+	          <option value="1">Enero</option>
+	          <option value="2">Febrero</option>
+	          <option value="3">Marzo</option>
+	          <option value="4">Abril</option>
+	          <option value="5">Mayo</option>
+	          <option value="6">Junio</option>
+	          <option value="7">Julio</option>
+	          <option value="8">Agosto</option>
+	          <option value="9">Septiembre</option>
+	          <option value="10">Octubre</option>
+	          <option value="11">Noviembre</option>
+	          <option value="12">Diciembre</option>
+	        </select>
+	      </div>
+
+	      <!-- Botones Buscar y Limpiar -->
+	      <div class="col-md-2 d-flex align-items-end gap-2">
+	        <button class="btn btn-primary flex-fill" onclick="window.Horarios.aplicarFiltros()" title="Buscar horarios">
+	          <i class="fas fa-search me-1"></i>Buscar
+	        </button>
+	        <button class="btn btn-outline-secondary" onclick="window.Horarios.limpiarFiltros()" title="Limpiar filtros">
+	          <i class="fas fa-eraser"></i>
+	        </button>
+	      </div>
+	    </div>
+
+	    <!-- Información de filtros aplicados -->
+	    <div id="infoFiltros" class="alert alert-info mt-3" style="display: none;">
+	      <i class="fas fa-info-circle me-2"></i><span id="textoFiltros"></span>
+	    </div>
+	  </div>
+
+
+      <!-- ===== Contenedor de Resultados (Tabla o Calendario) ===== -->
+      <div id="contenedorResultados">
+        <!-- Estado inicial: mensaje para seleccionar filtros -->
+        <div class="empty-state fade-in">
+          <i class="fas fa-filter"></i>
+          <h5>Seleccione un filtro para ver los horarios</h5>
+          <p>Use los filtros superiores para buscar y visualizar horarios</p>
+        </div>
+      </div>
+    </div>
+
+</body>
+</html>

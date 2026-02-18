@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" th:href="@{/css/empleadossupervisor.css}">
+    <!-- Font Awesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div th:fragment="empleadossupervisor-fragment">
+        <div class="empleados-supervisor-container">
+            
+            <div class="empleados-header">
+                <h3 class="empleados-titulo"><i class="fas fa-users"></i>Empleados de tu zona</h3>
+                <span id="contadorEmpleados" class="contador-empleados">0 empleados</span>
+            </div>
+
+            <!-- Panel de Filtros -->
+            <div class="filtros-panel">
+                <div class="filtros-grupo">
+                    <!-- Búsqueda general -->
+                    <div class="filtro-item filtro-busqueda">
+                        <i class="fas fa-search"></i>
+                        <input 
+                            type="text" 
+                            id="busquedaEmpleado" 
+                            placeholder="Buscar por nombre, correo o teléfono..."
+                            class="input-busqueda"
+                        >
+                    </div>
+
+                    <!-- Filtro por estado -->
+                    <div class="filtro-item">
+                        <i class="fas fa-filter"></i>
+                        <select id="filtroEstado" class="select-filtro">
+                            <option value="todos">Todos los estados</option>
+                            <option value="ACTIVO">Activos</option>
+                            <option value="INACTIVO">Inactivos</option>
+                        </select>
+                    </div>
+
+                    <!-- Botón limpiar filtros -->
+                    <button id="limpiarFiltros" class="btn-limpiar" title="Limpiar filtros">
+                        <i class="fas fa-times-circle"></i>
+                        <span>Limpiar</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Contenedor de empleados -->
+            <div id="empleadoContainer" class="empleados-content">
+                <!-- Encabezados de columna -->
+                <div class="tabla-header">
+                    <div class="tabla-header-item">#</div>
+                    <div class="tabla-header-item">Nombre</div>
+                    <div class="tabla-header-item">Cédula</div>
+                    <div class="tabla-header-item">Correo</div>
+                    <div class="tabla-header-item">Teléfono</div>
+                    <div class="tabla-header-item">Estado</div>
+                    <div class="tabla-header-item">Acciones</div>
+                </div>
+                <ul id="listaEmpleados" class="lista-empleados">
+                    <!-- Los empleados se cargarán dinámicamente aquí -->
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script del módulo -->
+    <script th:src="@{/js/modules/empleadossupervisor.js}"></script>
+</body>
+</html>

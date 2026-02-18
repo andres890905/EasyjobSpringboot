@@ -20,64 +20,55 @@ public class LoginController {
     @Autowired
     private UsuarioRepository usuarioRepository;
 
-    // Mostrar página de login
     @GetMapping("/login")
     public String mostrarLogin(@RequestParam(required = false) String error,
                                @RequestParam(required = false) String logout,
                                Model model) {
 
-        if (error != null) {
-            model.addAttribute("errorMensaje", error);
-        }
-
-        if (logout != null) {
-            model.addAttribute("mensaje", "Sesión cerrada correctamente");
-        }
+        if (error != null) model.addAttribute("errorMensaje", error);
+        if (logout != null) model.addAttribute("mensaje", "Sesión cerrada correctamente");
 
         return "login";
     }
 
-    // Procesar login
     @PostMapping("/login")
     public String doLogin(@RequestParam String correo,
                           @RequestParam String password,
                           HttpSession session) {
-
-        // Buscar usuario
+    	if (!correo.contains("@")) {
+    		System.out.println("❌ Correo no válido: " + correo);
+            return "redirect:/login?error=Correo+inválido";
+    	} else {
+    	    System.out.println("✅ Correo válido: " + correo);
+    	}
+            
+        
         Usuario usuario = usuarioRepository.findByCorreo(correo).orElse(null);
 
-        if (usuario == null) {
+        if (usuario == null)
             return "redirect:/login?error=Correo+no+registrado";
-        }
 
-        // Validar contraseña
-        if (!usuario.getContrasena().equals(password)) {
+        if (!usuario.getContrasena().equals(password))
             return "redirect:/login?error=Contraseña+incorrecta";
-        }
 
-        // Validar estado
-        if (!"ACTIVO".equalsIgnoreCase(usuario.getEstado())) {
+        if (!"ACTIVO".equalsIgnoreCase(usuario.getEstado()))
             return "redirect:/login?error=Usuario+inactivo.+Contacte+al+administrador";
-        }
 
-        // Guardar usuario en sesión
+        // Guardar usuario y sucursal en sesión
         session.setAttribute("usuarioLogueado", usuario);
+        session.setAttribute("sucursalId", usuario.getSucursal().getId_sucursal());
 
-        // Obtener el rol del usuario
+        // Obtener rol
         String tipoRol = usuario.getRol().getTipo_rol();
 
-        // Seleccionar estrategia según el rol
         LoginStrategy strategy = LoginStrategyFactory.getStrategy(tipoRol, session);
 
-        if (strategy == null) {
+        if (strategy == null)
             return "redirect:/login?error=Rol+no+válido";
-        }
 
-        // Ejecutar la estrategia (redirección)
         return strategy.redirigir(usuario);
     }
 
-    // Cerrar sesión
     @GetMapping("/logout")
     public String logout(HttpSession session) {
         session.invalidate();

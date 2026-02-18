@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=0.8, maximum-scale=0.8, user-scalable=no" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div th:fragment="homesupervisor-fragment">
+        <div id="seccionDashboard" class="container-fluid">
+            <h2><i class="fas fa-chart-line me-2"></i>Panel de Gestión - Supervisor</h2>
+
+            <!-- ===============================================
+                 TARJETA DE BIENVENIDA CORPORATIVA
+                 =============================================== -->
+            <div class="card card-custom p-4 mb-4">
+                <div class="row align-items-center">
+                    <!-- Avatar del Supervisor -->
+                    <div class="col-md-auto text-center">
+                        <div class="dashboard-avatar">
+                            <span th:text="${usuario.nombre.substring(0,1) + usuario.apellido.substring(0,1)}">JD</span>
+                        </div>
+                    </div>
+
+                    <!-- Información del Supervisor -->
+                    <div class="col-md">
+                        <h3 class="mb-2">
+                            Bienvenido(a), <span th:text="${usuario.nombre + ' ' + usuario.apellido}">José David Rodríguez</span>
+                        </h3>
+                        
+                        <div class="mb-3">
+                            <span class="badge bg-primary me-2">
+                                <i class="fas fa-user-tie"></i>
+                                <span th:text="${usuario.rol.tipo_rol}">Supervisor</span>
+                            </span>
+                            <span class="badge bg-info">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span id="dashboardZone">Cargando zona...</span>
+                            </span>
+                        </div>
+                        
+                        <p class="text-muted mb-0">
+                            <i class="fas fa-envelope me-2"></i>
+                            <span th:text="${usuario.correo}">jose.rodriguez@empresa.com</span>
+                        </p>
+                    </div>
+
+                    <!-- Información adicional (opcional) -->
+                    <div class="col-md-auto text-md-end mt-3 mt-md-0">
+                        <div class="text-muted small">
+                            <i class="fas fa-calendar-alt me-2"></i>
+                            <span id="fechaActual"></span>
+                        </div>
+                        <div class="text-muted small mt-1">
+                            <i class="fas fa-clock me-2"></i>
+                            <span id="horaActual"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===============================================
+                 ESTADÍSTICAS EN TARJETAS
+                 =============================================== -->
+            <div class="row mb-4">
+                <div class="col-md-4">
+                    <div class="card card-custom p-3">
+                        <div class="text-center">
+                            <i class="fas fa-store text-primary mb-2" style="font-size: 2rem;"></i>
+                            <div class="h3 mb-0" id="totalSucursales">-</div>
+                            <small class="text-muted">Sucursales asignadas</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card card-custom p-3">
+                        <div class="text-center">
+                            <i class="fas fa-users text-success mb-2" style="font-size: 2rem;"></i>
+                            <div class="h3 mb-0" id="totalEmpleados">-</div>
+                            <small class="text-muted">Empleados bajo supervisión</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card card-custom p-3">
+                        <div class="text-center">
+                            <i class="fas fa-check-circle text-info mb-2" style="font-size: 2rem;"></i>
+                            <div class="h3 mb-0" id="sucursalesActivas">-</div>
+                            <small class="text-muted">Sucursales activas</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===============================================
+                 TARJETA DE SUCURSALES
+                 =============================================== -->
+            <div class="card mb-4">
+                <h5>
+                    <i class="fas fa-store"></i>
+                    Sucursales bajo tu supervisión
+                </h5>
+                <div id="dashboardSucursales">
+                    <!-- Las sucursales se cargarán aquí con JavaScript -->
+                    <div class="loading">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Cargando...</span>
+                        </div>
+                        <p class="mt-3 mb-0">Cargando información de sucursales...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script type="module" th:src="@{/js/modules/homesupervisor.js}"></script>
+        
+        <!-- Script para actualizar fecha y hora -->
+        <script>
+            function actualizarFechaHora() {
+                const ahora = new Date();
+                
+                // Formatear fecha
+                const opciones = { 
+                    weekday: 'long', 
+                    year: 'numeric', 
+                    month: 'long', 
+                    day: 'numeric' 
+                };
+                const fechaFormateada = ahora.toLocaleDateString('es-ES', opciones);
+                document.getElementById('fechaActual').textContent = 
+                    fechaFormateada.charAt(0).toUpperCase() + fechaFormateada.slice(1);
+                
+                // Formatear hora
+                const horaFormateada = ahora.toLocaleTimeString('es-ES', {
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+                document.getElementById('horaActual').textContent = horaFormateada;
+            }
+
+            // Actualizar inmediatamente y luego cada minuto
+            actualizarFechaHora();
+            setInterval(actualizarFechaHora, 60000);
+        </script>
+    </div>
+</body>
+</html>

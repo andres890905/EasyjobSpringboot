@@ -1,0 +1,905 @@
+/* ===============================================
+   ESTILOS MEJORADOS: EMPLEADOS DEL SUPERVISOR
+   (Colores y diseño igual a Incapacidades)
+   =============================================== */
+
+/* Importar fuente moderna */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* Variables de diseño - Colores celeste/cyan como incapacidades */
+:root {
+    --primary-color: #06b6d4; /* Cyan */
+    --primary-hover: #0891b2; /* Cyan oscuro */
+    --secondary-color: #0e7490; /* Cyan más oscuro */
+    --bg-base: #ecfeff; /* Celeste muy claro */
+    --bg-elevated: #cffafe; /* Celeste claro */
+    --bg-hover: #a5f3fc; /* Celeste hover */
+    --text-primary: #164e63; /* Texto oscuro cyan */
+    --text-secondary: #155e75; /* Texto medio cyan */
+    --text-subdued: #0e7490; /* Texto suave cyan */
+    --border-color: #67e8f9; /* Borde celeste */
+    --success-color: #10b981; /* Verde */
+    --danger-color: #ef4444; /* Rojo */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+}
+
+/* Contenedor principal */
+.empleados-supervisor-container {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ecfeff 0%, #cffafe 100%);
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    margin-bottom: 32px;
+    max-width: 1800px;
+    color: var(--text-primary);
+    zoom: 0.8;
+    box-shadow: 0 4px 20px rgba(6, 182, 212, 0.1);
+}
+
+/* ===== HEADER CON ESTILO DE INCAPACIDADES ===== */
+.empleados-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+    padding-bottom: 16px;
+}
+
+.empleados-titulo {
+    /* Texto con gradiente cyan/celeste */
+    background: linear-gradient(135deg, #0e7490 0%, #06b6d4 50%, #22d3ee 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    
+    font-size: 2rem;
+    font-weight: 800;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    letter-spacing: -0.5px;
+    position: relative;
+    padding-bottom: 1.5rem;
+    
+    /* Línea decorativa inferior */
+    border-bottom: 3px solid transparent;
+    border-image: linear-gradient(90deg, #06b6d4, #22d3ee, transparent) 1;
+}
+
+/* Estilo del ícono del título */
+.empleados-titulo i {
+    /* Ícono con fondo circular gradiente cyan */
+    background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+    -webkit-background-clip: initial;
+    -webkit-text-fill-color: white;
+    background-clip: initial;
+    
+    width: 70px;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 2.2rem;
+    
+    /* Sombra profesional cyan */
+    box-shadow: 
+        0 8px 24px rgba(6, 182, 212, 0.4),
+        0 4px 10px rgba(0, 0, 0, 0.1);
+    
+    /* Borde sutil */
+    border: 3px solid rgba(255, 255, 255, 0.5);
+}
+
+.contador-empleados {
+    background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    box-shadow: 0 4px 12px rgba(6, 182, 212, 0.3);
+}
+
+/* ===== PANEL DE FILTROS - ESTILO INCAPACIDADES ===== */
+.filtros-panel {
+    background: white;
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 20px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 12px rgba(6, 182, 212, 0.08);
+}
+
+.filtros-grupo {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.filtro-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: white;
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    padding: 12px 18px;
+    transition: all 0.3s ease;
+}
+
+.filtro-item:hover {
+    background: var(--bg-elevated);
+    border-color: var(--primary-color);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(6, 182, 212, 0.15);
+}
+
+.filtro-item:focus-within {
+    background: white;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.1);
+}
+
+.filtro-busqueda {
+    flex: 1;
+    min-width: 300px;
+}
+
+.filtro-item i {
+    color: var(--primary-color);
+    font-size: 18px;
+}
+
+/* Inputs y selects */
+.input-busqueda,
+.select-filtro {
+    border: none;
+    outline: none;
+    font-size: 15px;
+    color: var(--text-primary);
+    background: transparent;
+    width: 100%;
+    font-weight: 500;
+}
+
+.input-busqueda::placeholder {
+    color: var(--text-subdued);
+}
+
+.select-filtro {
+    cursor: pointer;
+    padding-right: 28px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%2306b6d4' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M6 8l4 4 4-4'/%3E%3C/svg%3E");
+    background-position: right 8px center;
+    background-repeat: no-repeat;
+    background-size: 18px;
+    appearance: none;
+}
+
+/* Botón limpiar filtros */
+.btn-limpiar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: white;
+    color: var(--primary-color);
+    border: 2px solid var(--primary-color);
+    border-radius: 12px;
+    padding: 12px 20px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-limpiar:hover {
+    background: var(--primary-color);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(6, 182, 212, 0.3);
+}
+
+.btn-limpiar:active {
+    transform: translateY(0);
+}
+
+/* ===== TABLA ESTILO INCAPACIDADES ===== */
+.empleados-content {
+    max-height: 1000px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    background: white;
+    border-radius: var(--radius-md);
+    border: 2px solid var(--border-color);
+}
+
+.lista-empleados {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    position: relative;
+    counter-reset: item;
+}
+
+/* ===== ENCABEZADOS DE COLUMNA ===== */
+.tabla-header {
+    display: grid;
+    grid-template-columns: 50px 2.5fr 1.5fr 1.5fr 1.5fr 1fr 60px;
+    gap: 16px;
+    padding: 16px 20px;
+    background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+    margin-bottom: 0;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.tabla-header-item {
+    font-size: 13px;
+    font-weight: 700;
+    color: white;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.tabla-header-item:first-child {
+    justify-content: center;
+}
+
+.tabla-header-item:last-child {
+    justify-content: center;
+}
+
+/* ===== ITEM DE EMPLEADO - ESTILO INCAPACIDADES ===== */
+.empleado-item {
+    background: white;
+    border: none;
+    border-bottom: 1px solid var(--border-color);
+    padding: 16px 20px;
+    transition: all 0.3s ease;
+    display: grid;
+    grid-template-columns: 50px 2.5fr 1.5fr 1.5fr 1.5fr 1fr 60px;
+    gap: 16px;
+    align-items: center;
+    min-height: 70px;
+    position: relative;
+    cursor: pointer;
+}
+
+.empleado-item:hover {
+    background: var(--bg-elevated);
+    transform: translateX(4px);
+    box-shadow: -4px 0 0 0 var(--primary-color);
+}
+
+.empleado-item:last-child {
+    border-bottom: none;
+}
+
+/* Número de índice */
+.empleado-item::before {
+    content: counter(item);
+    counter-increment: item;
+    color: var(--text-subdued);
+    font-size: 16px;
+    font-weight: 700;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Container para el header del empleado (nombre + avatar) */
+.empleado-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+}
+
+.empleado-nombre {
+    font-size: 16px;
+    color: var(--text-primary);
+    font-weight: 600;
+    margin: 0;
+    white-space: normal;
+    word-break: break-word;
+    line-height: 1.4;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+.empleado-item:hover .empleado-nombre {
+    color: var(--primary-color);
+}
+
+.empleado-nombre i {
+    width: 42px;
+    height: 42px;
+    background: linear-gradient(135deg, #06b6d4 0%, #22d3ee 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    color: white;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(6, 182, 212, 0.3);
+}
+
+/* Info items como columnas individuales */
+.empleado-info {
+    display: contents;
+}
+
+.info-item {
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.empleado-item:hover .info-item {
+    color: var(--text-primary);
+}
+
+.info-item i {
+    font-size: 14px;
+    flex-shrink: 0;
+    color: var(--primary-color);
+}
+
+.info-item span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Estados estilo Incapacidades */
+.empleado-estado {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    justify-self: start;
+    white-space: nowrap;
+    width: fit-content;
+}
+
+.empleado-estado::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+.empleado-estado.activo {
+    background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+    color: #065f46;
+    border: 1px solid var(--success-color);
+}
+
+.empleado-estado.activo::before {
+    background: var(--success-color);
+    box-shadow: 0 0 8px var(--success-color);
+}
+
+.empleado-estado.inactivo {
+    background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+    color: #991b1b;
+    border: 1px solid var(--danger-color);
+}
+
+.empleado-estado.inactivo::before {
+    background: var(--danger-color);
+}
+
+/* Mensaje sin resultados */
+.no-resultados,
+.no-empleados {
+    text-align: center;
+    padding: 80px 40px;
+    color: var(--text-secondary);
+    grid-column: 1 / -1;
+    background: white;
+}
+
+.no-resultados i,
+.no-empleados i {
+    font-size: 64px;
+    color: var(--primary-color);
+    margin-bottom: 24px;
+    opacity: 0.5;
+}
+
+.no-resultados p,
+.no-empleados p {
+    margin: 8px 0 0 0;
+    font-size: 16px;
+    color: var(--text-secondary);
+}
+
+.no-empleados h4 {
+    color: var(--text-primary);
+    margin: 16px 0 8px 0;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+/* ===== SCROLLBAR ESTILO INCAPACIDADES ===== */
+.empleados-content::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+}
+
+.empleados-content::-webkit-scrollbar-track {
+    background: #f0fdfa;
+}
+
+.empleados-content::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+    border-radius: 10px;
+    border: 3px solid #f0fdfa;
+}
+
+.empleados-content::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-hover);
+}
+
+.empleados-content::-webkit-scrollbar-corner {
+    background: transparent;
+}
+
+/* ===== ANIMACIONES ===== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.empleado-item {
+    animation: fadeIn 0.4s ease-out backwards;
+}
+
+.empleado-item:nth-child(1) { animation-delay: 0.05s; }
+.empleado-item:nth-child(2) { animation-delay: 0.1s; }
+.empleado-item:nth-child(3) { animation-delay: 0.15s; }
+.empleado-item:nth-child(4) { animation-delay: 0.2s; }
+.empleado-item:nth-child(5) { animation-delay: 0.25s; }
+.empleado-item:nth-child(6) { animation-delay: 0.3s; }
+.empleado-item:nth-child(7) { animation-delay: 0.35s; }
+.empleado-item:nth-child(8) { animation-delay: 0.4s; }
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 1400px) {
+    .empleado-item,
+    .tabla-header {
+        grid-template-columns: 50px 2fr 1.5fr 1.5fr 1.5fr 1fr 60px;
+    }
+}
+
+@media (max-width: 1200px) {
+    .empleado-item,
+    .tabla-header {
+        grid-template-columns: 50px 2fr 1.5fr 1.5fr 1fr 60px;
+    }
+    
+    /* Ocultar columna de teléfono en pantallas medianas */
+    .tabla-header-item:nth-child(5),
+    .info-item:nth-child(3) {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .empleados-supervisor-container {
+        padding: 20px;
+    }
+
+    .empleados-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+    }
+
+    .empleados-titulo {
+        font-size: 2rem;
+    }
+    
+    .empleados-titulo i {
+        width: 55px;
+        height: 55px;
+        font-size: 1.8rem;
+    }
+
+    .filtros-grupo {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .filtro-item,
+    .filtro-busqueda {
+        width: 100%;
+        min-width: unset;
+    }
+
+    .btn-limpiar {
+        width: 100%;
+        justify-content: center;
+    }
+
+    /* Ocultar header de tabla en móvil */
+    .tabla-header {
+        display: none;
+    }
+
+    /* Diseño vertical en móvil */
+    .empleado-item {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding: 16px;
+        min-height: auto;
+    }
+
+    .empleado-item::before {
+        display: none;
+    }
+
+    .empleado-header {
+        grid-column: 1;
+    }
+
+    .empleado-info {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .info-item {
+        justify-content: flex-start;
+    }
+
+    .empleado-estado {
+        justify-self: start;
+    }
+}
+
+@media (max-width: 480px) {
+    .empleados-supervisor-container {
+        padding: 16px;
+    }
+
+    .empleados-titulo {
+        font-size: 1.75rem;
+    }
+
+    .empleado-nombre {
+        font-size: 15px;
+    }
+
+    .info-item {
+        font-size: 13px;
+    }
+}
+
+/* ===== BOTÓN VER DETALLE ===== */
+.btn-ver-detalle {
+    background: white;
+    border: 2px solid var(--primary-color);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary-color);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+}
+
+.btn-ver-detalle:hover {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    color: white;
+    transform: scale(1.1);
+    box-shadow: 0 4px 12px rgba(6, 182, 212, 0.3);
+}
+
+.btn-ver-detalle i {
+    font-size: 18px;
+}
+
+/* ===== MODAL DETALLE EMPLEADO ===== */
+.modal-detalle {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal-detalle.show {
+    display: flex !important;
+}
+
+.modal-detalle-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(8px);
+    animation: fadeIn 0.3s ease;
+}
+
+.modal-detalle-container {
+    position: relative;
+    background: white;
+    border-radius: var(--radius-lg);
+    max-width: 900px;
+    width: 90%;
+    max-height: 85vh;
+    overflow-y: auto;
+    z-index: 100000;
+    animation: slideUp 0.4s ease;
+    box-shadow: 0 24px 48px rgba(6, 182, 212, 0.3);
+    border: 2px solid var(--border-color);
+}
+
+.modal-detalle-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: white;
+    border: 2px solid var(--danger-color);
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--danger-color);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 2;
+}
+
+.modal-detalle-close:hover {
+    background: var(--danger-color);
+    color: white;
+    transform: rotate(90deg);
+}
+
+.modal-detalle-contenido {
+    padding: 32px;
+}
+
+/* Header del modal */
+.modal-detalle-header {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding-bottom: 24px;
+    border-bottom: 2px solid var(--border-color);
+    margin-bottom: 24px;
+}
+
+.avatar-grande {
+    width: 90px;
+    height: 90px;
+    background: linear-gradient(135deg, #06b6d4 0%, #22d3ee 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 2.5rem;
+    flex-shrink: 0;
+    box-shadow: 0 8px 24px rgba(6, 182, 212, 0.3);
+    border: 3px solid white;
+}
+
+.info-header h2 {
+    color: var(--text-primary);
+    font-size: 2rem;
+    font-weight: 800;
+    margin: 0 0 12px 0;
+    letter-spacing: -0.02em;
+}
+
+.badge-estado {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 18px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.badge-estado.activo {
+    background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+    color: #065f46;
+    border: 2px solid var(--success-color);
+}
+
+.badge-estado.inactivo {
+    background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+    color: #991b1b;
+    border: 2px solid var(--danger-color);
+}
+
+/* Body del modal */
+.modal-detalle-body {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.detalle-seccion h3 {
+    color: var(--text-primary);
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin: 0 0 18px 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.detalle-seccion h3 i {
+    color: var(--primary-color);
+    font-size: 1.4rem;
+}
+
+.detalle-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.detalle-item {
+    background: var(--bg-elevated);
+    padding: 16px 18px;
+    border-radius: var(--radius-md);
+    border: 2px solid var(--border-color);
+    transition: all 0.3s ease;
+}
+
+.detalle-item:hover {
+    background: white;
+    border-color: var(--primary-color);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(6, 182, 212, 0.15);
+}
+
+.detalle-item.full-width {
+    grid-column: 1 / -1;
+}
+
+.detalle-item label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-subdued);
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.detalle-item label i {
+    color: var(--primary-color);
+    font-size: 14px;
+}
+
+.detalle-item span {
+    color: var(--text-primary);
+    font-size: 16px;
+    font-weight: 600;
+    display: block;
+}
+
+.badge-mini {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 16px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.badge-mini.activo {
+    background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+    color: #065f46;
+    border: 2px solid var(--success-color);
+}
+
+.badge-mini.inactivo {
+    background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+    color: #991b1b;
+    border: 2px solid var(--danger-color);
+}
+
+/* Animaciones del modal */
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Scrollbar del modal */
+.modal-detalle-container::-webkit-scrollbar {
+    width: 10px;
+}
+
+.modal-detalle-container::-webkit-scrollbar-track {
+    background: #f0fdfa;
+}
+
+.modal-detalle-container::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+    border-radius: 10px;
+}
+
+.modal-detalle-container::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-hover);
+}
+
+/* Responsive modal */
+@media (max-width: 768px) {
+    .modal-detalle-container {
+        width: 95%;
+        max-height: 90vh;
+    }
+
+    .detalle-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .modal-detalle-header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .avatar-grande {
+        width: 75px;
+        height: 75px;
+        font-size: 2rem;
+    }
+}

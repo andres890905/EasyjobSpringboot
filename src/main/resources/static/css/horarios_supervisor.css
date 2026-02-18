@@ -1,0 +1,1695 @@
+/* ===============================
+   SECCIÓN: ASIGNAR NUEVO HORARIO
+=================================*/
+.gestion-horarios {
+  background: linear-gradient(135deg, #f5f7fa 0%, rgb(128, 255, 255) 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  height: auto;
+  width: 100%;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  padding: 40px 10px 0px 10px;
+  position: relative;
+  zoom: 0.8;
+}
+
+.gestion-horarios .d-flex.justify-content-between.align-items-center h2 {
+  background: linear-gradient(135deg, #1e3a8a 0%, #4a90e2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  
+  font-weight: 800;
+  font-size: 3rem;
+  display: flex;
+  align-items: center;
+  margin: 0;
+  gap: 20px;
+  letter-spacing: -1px;
+  position: relative;
+}
+
+/* Línea decorativa a la izquierda */
+.gestion-horarios .d-flex.justify-content-between.align-items-center h2::before {
+  content: '';
+  width: 5px;
+  height: 60px;
+  background: linear-gradient(180deg, #4a90e2, #357abd);
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(74, 144, 226, 0.4);
+}
+
+/* Ícono minimalista */
+.gestion-horarios .d-flex.justify-content-between.align-items-center h2 i {
+  background: linear-gradient(135deg, rgb(0, 0, 0) 0%, #357abd 100%);
+  -webkit-background-clip: initial;
+  -webkit-text-fill-color: white;
+  background-clip: initial;
+  
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  font-size: 1.8rem;
+  box-shadow: 0 4px 12px rgba(74, 144, 226, 0.3);
+  transition: all 0.3s ease;
+}
+
+.gestion-horarios .d-flex.justify-content-between.align-items-center h2 i:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(74, 144, 226, 0.4);
+}
+.gestion-horarios .search-card {
+  background: linear-gradient(135deg, rgb(0, 0, 160) 0%, rgb(0, 0, 255) 100%);
+  color: white;
+  border: none;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(102, 126, 234, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.gestion-horarios .search-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -20%;
+  width: 400px;
+  height: 400px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.gestion-horarios .search-card::after {
+  content: '';
+  position: absolute;
+  bottom: -30%;
+  left: -10%;
+  width: 300px;
+  height: 300px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.gestion-horarios .search-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.gestion-horarios .search-card h4 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+}
+
+.gestion-horarios .search-card h4 i {
+  font-size: 1.8rem;
+  margin-right: 12px;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+.gestion-horarios .search-card p {
+  font-size: 1rem;
+  opacity: 0.95;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+.gestion-horarios .search-input-wrapper {
+  position: relative;
+}
+
+.gestion-horarios .search-input-wrapper .form-control {
+  padding: 16px 20px 16px 50px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.95);
+  font-size: 1.15rem;
+  font-weight: 500;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.gestion-horarios .search-input-wrapper .form-control:focus {
+  border-color: rgba(255, 255, 255, 0.8);
+  background: white;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px);
+}
+
+.gestion-horarios .search-input-icon {
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #667eea;
+  font-size: 1.3rem;
+  z-index: 2;
+  transition: all 0.3s ease;
+}
+
+.gestion-horarios .search-input-wrapper .form-control:focus + .search-input-icon,
+.gestion-horarios .search-input-wrapper:hover .search-input-icon {
+  color: #764ba2;
+  transform: translateY(-50%) scale(1.1);
+}
+
+.gestion-horarios .search-card label {
+  font-weight: 600;
+  font-size: 1rem;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.gestion-horarios .search-card label i {
+  margin-right: 6px;
+  font-size: 1.1rem;
+}
+
+.gestion-horarios .search-card small {
+  display: flex;
+  align-items: center;
+  font-size: 0.9rem;
+  margin-top: 8px;
+  opacity: 0.9;
+}
+
+.gestion-horarios .search-card small i {
+  margin-right: 6px;
+}
+
+.gestion-horarios .btn-search {
+  background: linear-gradient(135deg, #4caf50 0%, #45a049 100%);
+  border: none;
+  font-weight: 700;
+  font-size: 1.15rem;
+  padding: 16px 30px;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.gestion-horarios .btn-search:hover {
+  background: linear-gradient(135deg, #45a049 0%, #388e3c 100%);
+  box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+  transform: translateY(-2px);
+}
+
+.gestion-horarios .btn-search:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(76, 175, 80, 0.3);
+}
+
+.gestion-horarios .btn-search i {
+  font-size: 1.2rem;
+  margin-right: 10px;
+}
+
+/* Efecto de carga en el input */
+.gestion-horarios .search-input-wrapper.loading .form-control {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.95) 25%,
+    rgba(255, 255, 255, 0.7) 50%,
+    rgba(255, 255, 255, 0.95) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Responsividad para la sección de búsqueda */
+@media (max-width: 768px) {
+  .gestion-horarios .search-card h4 {
+    font-size: 1.3rem;
+  }
+  
+  .gestion-horarios .search-card p {
+    font-size: 0.95rem;
+  }
+  
+  .gestion-horarios .search-input-wrapper .form-control {
+    font-size: 1rem;
+    padding: 14px 18px 14px 45px;
+  }
+  
+  .gestion-horarios .btn-search {
+    font-size: 1rem;
+    padding: 14px 24px;
+  }
+  
+  .gestion-horarios .search-card::before,
+  .gestion-horarios .search-card::after {
+    display: none;
+  }
+}
+
+/* ===============================
+   FORMULARIOS DE ASIGNACIÓN Y EDICIÓN - MEJORADOS
+=================================*/
+
+.gestion-horarios .employee-card {
+  
+  border: none;
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  animation: slideDown 0.4s ease-out;
+  overflow: hidden;
+  position: relative;
+}
+
+.gestion-horarios .employee-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, rgb(0, 0, 160) 0%, rgb(0, 0, 255) 100%);
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.gestion-horarios .employee-card h4 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  color: #667eea;
+  margin-bottom: 1.5rem;
+}
+
+.gestion-horarios .employee-card h4 i {
+  font-size: 1.8rem;
+  margin-right: 12px;
+  animation: bounceIn 0.6s ease-out;
+}
+
+@keyframes bounceIn {
+  0% {
+    transform: scale(0);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Variante para edición (color amarillo/warning) */
+.gestion-horarios .employee-card h4.text-warning {
+  color: #ff9800;
+}
+
+.gestion-horarios .employee-card h4.text-warning i {
+  color: #ff9800;
+}
+
+/* CAMBIO IMPORTANTE: employee-info sin gaps para que se vea unida */
+.gestion-horarios .employee-info {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+.gestion-horarios .info-item {
+  background: white;
+  padding: 18px 20px;
+  border-bottom: 1px solid #f0f0f0;
+  transition: all 0.3s ease;
+  border-left: 4px solid transparent;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.gestion-horarios .info-item:last-child {
+  border-bottom: none;
+}
+
+.gestion-horarios .info-item:hover {
+  background: #f8f9fa;
+  border-left-color: #667eea;
+  transform: translateX(4px);
+}
+
+.gestion-horarios .info-item strong {
+  color: #666;
+  font-size: 0.85rem;
+  margin-bottom: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  min-width: 150px;
+}
+
+.gestion-horarios .info-item strong i {
+  color: #667eea;
+  margin-right: 6px;
+}
+
+.gestion-horarios .info-item span {
+  color: #222;
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: right;
+  flex: 1;
+}
+
+/* Selector de tipo de asignación */
+.gestion-horarios .btn-group {
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.gestion-horarios .btn-group .btn-outline-primary {
+  border: none;
+  background: white;
+  color: #667eea;
+  font-weight: 600;
+  padding: 18px 28px;
+  transition: all 0.3s ease;
+  font-size: 1.05rem;
+}
+
+.gestion-horarios .btn-group .btn-check:checked + .btn-outline-primary {
+  background: linear-gradient(135deg, rgb(0, 0, 160) 0%, rgb(0, 0, 255) 100%);
+  color: white;
+  box-shadow: inset 0 3px 10px rgba(0, 0, 0, 0.2);
+  transform: scale(1.02);
+}
+
+.gestion-horarios .btn-group .btn-outline-primary:hover:not(:has(.btn-check:checked)) {
+  background: #f5f7fa;
+  color: #764ba2;
+  transform: scale(1.02);
+}
+
+.gestion-horarios .btn-group .btn-outline-primary i {
+  font-size: 1.3rem;
+}
+
+/* Sección de formularios - MEJORADA */
+.gestion-horarios .form-section {
+  padding: 28px;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+}
+
+.gestion-horarios .form-section h5 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 28px;
+  display: flex;
+  align-items: center;
+  padding-bottom: 16px;
+  border-bottom: 3px solid #667eea;
+  position: relative;
+}
+
+.gestion-horarios .form-section h5::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  width: 80px;
+  height: 3px;
+  background: #764ba2;
+  border-radius: 3px;
+}
+
+.gestion-horarios .form-section h5 i {
+  color: #667eea;
+  margin-right: 12px;
+  font-size: 1.5rem;
+}
+
+.gestion-horarios .form-label {
+  font-weight: 600;
+  color: #444;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  font-size: 0.95rem;
+  letter-spacing: 0.3px;
+}
+
+.gestion-horarios .form-label i {
+  color: #667eea;
+  margin-right: 8px;
+  font-size: 1.1rem;
+}
+
+.gestion-horarios .form-control,
+.gestion-horarios .form-select {
+  border: 2px solid #e0e0e0;
+  border-radius: 12px;
+  padding: 14px 18px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  background: #fafafa;
+  font-weight: 500;
+}
+
+.gestion-horarios .form-control:focus,
+.gestion-horarios .form-select:focus {
+  border-color: #667eea;
+  background: white;
+  box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+  transform: translateY(-2px);
+  outline: none;
+}
+
+.gestion-horarios .form-control:hover,
+.gestion-horarios .form-select:hover {
+  border-color: #b0b0b0;
+  background: white;
+}
+
+.gestion-horarios textarea.form-control {
+  resize: vertical;
+  min-height: 100px;
+  line-height: 1.6;
+}
+
+/* Inputs de fecha y hora - Estilo mejorado */
+.gestion-horarios input[type="date"],
+.gestion-horarios input[type="time"],
+.gestion-horarios input[type="number"] {
+  cursor: pointer;
+}
+
+.gestion-horarios input[type="date"]::-webkit-calendar-picker-indicator,
+.gestion-horarios input[type="time"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  filter: invert(50%) sepia(94%) saturate(465%) hue-rotate(198deg) brightness(92%) contrast(92%);
+}
+
+/* Botones de acción - MEJORADOS */
+.gestion-horarios .btn-success {
+  background: linear-gradient(135deg, #4caf50 0%, #45a049 100%);
+  border: none;
+  font-weight: 700;
+  padding: 14px 32px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+  transition: all 0.3s ease;
+  font-size: 1.05rem;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+.gestion-horarios .btn-success:hover {
+  background: linear-gradient(135deg, #45a049 0%, #388e3c 100%);
+  box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+  transform: translateY(-3px);
+}
+
+.gestion-horarios .btn-success:active {
+  transform: translateY(-1px);
+}
+
+.gestion-horarios .btn-success i {
+  font-size: 1.2rem;
+}
+
+.gestion-horarios .btn-warning {
+  background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%);
+  border: none;
+  font-weight: 700;
+  padding: 14px 32px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(255, 152, 0, 0.3);
+  transition: all 0.3s ease;
+  font-size: 1.05rem;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  color: white;
+}
+
+.gestion-horarios .btn-warning:hover {
+  background: linear-gradient(135deg, #f57c00 0%, #e65100 100%);
+  box-shadow: 0 6px 20px rgba(255, 152, 0, 0.4);
+  transform: translateY(-3px);
+  color: white;
+}
+
+.gestion-horarios .btn-warning:active {
+  transform: translateY(-1px);
+}
+
+.gestion-horarios .btn-warning i {
+  font-size: 1.2rem;
+}
+
+.gestion-horarios .btn-secondary {
+  background: #6c757d;
+  border: none;
+  font-weight: 600;
+  padding: 14px 32px;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  font-size: 1.05rem;
+}
+
+.gestion-horarios .btn-secondary:hover {
+  background: #5a6268;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(108, 117, 125, 0.3);
+}
+
+.gestion-horarios .btn-secondary:active {
+  transform: translateY(-1px);
+}
+
+/* Grupo de botones */
+.gestion-horarios .d-flex.gap-2 {
+  margin-top: 32px;
+}
+
+/* ===============================
+   MENSAJES DE ALERTA - COMPLETAMENTE REDISEÑADOS
+=================================*/
+
+/* Sistema de alertas tipo toast mejorado */
+.alert-toast-container {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 10000;
+  max-width: 420px;
+  animation: slideInRight 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(100%) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+.alert-toast {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+  padding: 20px 24px;
+  margin-bottom: 16px;
+  border-left: 5px solid;
+  position: relative;
+  overflow: hidden;
+  animation: bounceIn 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.alert-toast::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 5px;
+  height: 100%;
+  animation: shimmerVertical 2s infinite;
+}
+
+@keyframes shimmerVertical {
+  0%, 100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Tipos de alertas */
+.alert-toast.alert-success {
+  border-left-color: #4caf50;
+}
+
+.alert-toast.alert-success::before {
+  background: linear-gradient(to bottom, #4caf50, #45a049, #4caf50);
+}
+
+.alert-toast.alert-warning {
+  border-left-color: #ff9800;
+}
+
+.alert-toast.alert-warning::before {
+  background: linear-gradient(to bottom, #ff9800, #f57c00, #ff9800);
+}
+
+.alert-toast.alert-danger {
+  border-left-color: #f44336;
+}
+
+.alert-toast.alert-danger::before {
+  background: linear-gradient(to bottom, #f44336, #e53935, #f44336);
+}
+
+.alert-toast.alert-info {
+  border-left-color: #2196F3;
+}
+
+.alert-toast.alert-info::before {
+  background: linear-gradient(to bottom, #2196F3, #1976D2, #2196F3);
+}
+
+/* Encabezado de la alerta */
+.alert-toast-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12px;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.alert-toast-header i {
+  font-size: 1.5rem;
+  margin-right: 12px;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+.alert-toast.alert-success .alert-toast-header {
+  color: #2e7d32;
+}
+
+.alert-toast.alert-success .alert-toast-header i {
+  color: #4caf50;
+}
+
+.alert-toast.alert-warning .alert-toast-header {
+  color: #e65100;
+}
+
+.alert-toast.alert-warning .alert-toast-header i {
+  color: #ff9800;
+}
+
+.alert-toast.alert-danger .alert-toast-header {
+  color: #c62828;
+}
+
+.alert-toast.alert-danger .alert-toast-header i {
+  color: #f44336;
+}
+
+.alert-toast.alert-info .alert-toast-header {
+  color: #1565C0;
+}
+
+.alert-toast.alert-info .alert-toast-header i {
+  color: #2196F3;
+}
+
+/* Cuerpo de la alerta */
+.alert-toast-body {
+  color: #444;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 8px;
+}
+
+/* Lista de errores detallados */
+.alert-errors-list {
+  max-height: 180px;
+  overflow-y: auto;
+  margin-top: 12px;
+  padding: 12px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.alert-errors-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.alert-errors-list::-webkit-scrollbar-track {
+  background: #e0e0e0;
+  border-radius: 10px;
+}
+
+.alert-errors-list::-webkit-scrollbar-thumb {
+  background: #999;
+  border-radius: 10px;
+}
+
+.alert-errors-list::-webkit-scrollbar-thumb:hover {
+  background: #666;
+}
+
+.alert-errors-list div {
+  padding: 6px 0;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.alert-errors-list div:last-child {
+  border-bottom: none;
+}
+
+/* Mensaje adicional */
+.alert-additional-info {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #e0e0e0;
+  font-size: 0.85rem;
+  color: #666;
+  font-style: italic;
+}
+
+.alert-additional-info i {
+  margin-right: 6px;
+  color: #2196F3;
+}
+
+/* Botón de cerrar */
+.alert-toast-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: transparent;
+  border: none;
+  font-size: 1.3rem;
+  color: #999;
+  cursor: pointer;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.alert-toast-close:hover {
+  background: #f0f0f0;
+  color: #666;
+  transform: rotate(90deg);
+}
+
+/* Barra de progreso de auto-cierre */
+.alert-progress-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #667eea, #764ba2);
+  animation: progressBar 5s linear forwards;
+}
+
+@keyframes progressBar {
+  from {
+    width: 100%;
+  }
+  to {
+    width: 0%;
+  }
+}
+
+/* Animación de salida */
+.alert-toast.alert-fade-out {
+  animation: fadeOut 0.3s ease-out forwards;
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(100%) scale(0.9);
+  }
+}
+
+/* Alertas inline (dentro del contenido) */
+.gestion-horarios .alert-inline {
+  padding: 16px 20px;
+  border-radius: 12px;
+  margin: 16px 0;
+  border-left: 5px solid;
+  background: white;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  animation: slideDown 0.4s ease-out;
+}
+
+.gestion-horarios .alert-inline.alert-success {
+  border-left-color: #4caf50;
+  background: linear-gradient(135deg, #f1f8f4 0%, #e8f5e9 100%);
+  color: #2e7d32;
+}
+
+.gestion-horarios .alert-inline.alert-warning {
+  border-left-color: #ff9800;
+  background: linear-gradient(135deg, #fff8f0 0%, #fff3e0 100%);
+  color: #e65100;
+}
+
+.gestion-horarios .alert-inline.alert-danger {
+  border-left-color: #f44336;
+  background: linear-gradient(135deg, #fff5f5 0%, #ffebee 100%);
+  color: #c62828;
+}
+
+.gestion-horarios .alert-inline.alert-info {
+  border-left-color: #2196F3;
+  background: linear-gradient(135deg, #f0f8ff 0%, #e3f2fd 100%);
+  color: #1565C0;
+}
+
+.gestion-horarios .alert-inline i {
+  margin-right: 10px;
+  font-size: 1.2rem;
+}
+
+/* ===============================
+   CALENDARIO DE ASIGNACIÓN MENSUAL
+   (Usado en generarCalendarioMensual)
+=================================*/
+
+/* Controles del calendario */
+.gestion-horarios .calendar-controls {
+  background: linear-gradient(135deg, #f5f7fa 0%, #ffffff 100%);
+  padding: 16px;
+  border-radius: 12px;
+  border: 2px solid #e0e0e0;
+  margin-bottom: 20px;
+}
+
+.gestion-horarios .calendar-controls .form-label {
+  font-weight: 600;
+  color: #555;
+  font-size: 0.85rem;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+}
+
+.gestion-horarios .calendar-controls .form-label i {
+  color: #667eea;
+  margin-right: 4px;
+}
+
+.gestion-horarios .calendar-controls .form-select-sm,
+.gestion-horarios .calendar-controls .form-control-sm {
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+}
+
+.gestion-horarios .calendar-controls .form-select-sm:focus,
+.gestion-horarios .calendar-controls .form-control-sm:focus {
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.gestion-horarios .calendar-grid {
+  display: grid;
+  grid-template-columns: 80px repeat(7, 1fr);
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.gestion-horarios .calendar-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 12px;
+  text-align: center;
+  font-weight: bold;
+  border-radius: 8px;
+  font-size: 13px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.gestion-horarios .week-number {
+  background: linear-gradient(135deg, #00d4aa 0%, #00b894 100%);
+  color: white;
+  padding: 15px 10px;
+  text-align: center;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.gestion-horarios .calendar-day {
+  background: white;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 10px;
+  min-height: 120px;
+  position: relative;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.gestion-horarios .calendar-day:hover:not(.empty) {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  border-color: #667eea;
+}
+
+.gestion-horarios .calendar-day.selected {
+  background: #e8f5e9;
+  border-color: #4caf50;
+  border-width: 3px;
+  box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+}
+
+.gestion-horarios .calendar-day.descanso {
+  background: #fff3e0;
+  border-color: #ff9800;
+}
+
+.gestion-horarios .calendar-day.dominical {
+  background: #e3f2fd;
+  border-color: #2196F3;
+}
+
+.gestion-horarios .calendar-day.empty {
+  background: #fafafa;
+  border: 1px dashed #ddd;
+  cursor: default;
+  min-height: 80px;
+}
+
+.gestion-horarios .calendar-day.error-day {
+  background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%);
+  border-color: #f44336;
+  border-width: 3px;
+  animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+}
+
+@keyframes shake {
+  10%, 90% {
+    transform: translate3d(-2px, 0, 0);
+  }
+  20%, 80% {
+    transform: translate3d(4px, 0, 0);
+  }
+  30%, 50%, 70% {
+    transform: translate3d(-6px, 0, 0);
+  }
+  40%, 60% {
+    transform: translate3d(6px, 0, 0);
+  }
+}
+
+.gestion-horarios .day-number {
+  font-size: 18px;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.gestion-horarios .day-inputs {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 8px;
+}
+
+.gestion-horarios .calendar-day.selected .day-inputs {
+  display: flex;
+}
+
+.gestion-horarios .calendar-day.selected .day-summary {
+  display: none;
+}
+
+.gestion-horarios .mini-input,
+.gestion-horarios .mini-select {
+  font-size: 11px;
+  padding: 5px 8px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  width: 100%;
+  transition: border-color 0.2s;
+}
+
+.gestion-horarios .mini-input:focus,
+.gestion-horarios .mini-select:focus {
+  border-color: #667eea;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.1);
+}
+
+.gestion-horarios .day-badge {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 10px;
+  font-weight: bold;
+  color: white;
+  margin-top: 5px;
+  white-space: nowrap;
+}
+
+.gestion-horarios .badge-normal { 
+  background: linear-gradient(135deg, #4caf50 0%, #45a049 100%);
+}
+
+.gestion-horarios .badge-descanso { 
+  background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%);
+}
+
+.gestion-horarios .badge-dominical { 
+  background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);
+}
+
+/* ===============================
+   CALENDARIO DE VISUALIZACIÓN MENSUAL
+   (Usado en mostrarVistaCalendario)
+=================================*/
+
+.gestion-horarios .calendar-view-container {
+  overflow: hidden;
+}
+
+.gestion-horarios .calendar-month-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.gestion-horarios .calendar-day-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 15px;
+  text-align: center;
+  font-weight: bold;
+  font-size: 14px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.gestion-horarios .calendar-day-cell {
+  background: white;
+  border: 2px solid #e0e0e0;
+  border-radius: 10px;
+  padding: 12px;
+  min-height: 140px;
+  position: relative;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.gestion-horarios .calendar-day-cell.empty-day {
+  background: #fafafa;
+  border: 1px dashed #ddd;
+  cursor: default;
+  min-height: 100px;
+}
+
+.gestion-horarios .calendar-day-cell.has-schedule {
+  cursor: pointer;
+  border-color: #4caf50;
+}
+
+.gestion-horarios .calendar-day-cell.has-schedule:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+  border-color: #667eea;
+}
+
+.gestion-horarios .calendar-day-cell.is-rest {
+  background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+  border-color: #ff9800;
+}
+
+.gestion-horarios .calendar-day-cell.is-sunday {
+  background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+  border-color: #2196F3;
+}
+
+.gestion-horarios .calendar-day-cell .day-number {
+  font-size: 22px;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 10px;
+  line-height: 1;
+}
+
+.gestion-horarios .day-schedule-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: auto;
+}
+
+.gestion-horarios .schedule-time {
+  background: #f5f5f5;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #555;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.gestion-horarios .schedule-time i {
+  color: #667eea;
+  font-size: 12px;
+}
+
+.gestion-horarios .schedule-badge {
+  padding: 5px 10px;
+  border-radius: 12px;
+  font-size: 10px;
+  font-weight: bold;
+  color: white;
+  text-align: center;
+  margin-top: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.gestion-horarios .schedule-badge.badge-normal {
+  background: linear-gradient(135deg, #4caf50 0%, #45a049 100%);
+}
+
+.gestion-horarios .schedule-badge.badge-rest {
+  background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%);
+}
+
+.gestion-horarios .schedule-badge.badge-sunday {
+  background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);
+}
+
+/* ===============================
+   SECCIÓN DE FILTROS
+=================================*/
+
+.gestion-horarios .filters-card {
+  background: white;
+  border: 2px solid #e0e0e0;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+}
+
+.gestion-horarios .filters-card:hover {
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+}
+
+.gestion-horarios .filters-card h5 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #333;
+  display: flex;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #f0f0f0;
+}
+
+.gestion-horarios .filters-card h5 i {
+  color: #667eea;
+  margin-right: 10px;
+  font-size: 1.4rem;
+}
+
+.gestion-horarios .filters-card .form-label {
+  font-weight: 600;
+  color: #555;
+  margin-bottom: 8px;
+  font-size: 0.95rem;
+}
+
+.gestion-horarios .filters-card .form-control,
+.gestion-horarios .filters-card .form-select {
+  border: 2px solid #e0e0e0;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+  background: white;
+}
+
+.gestion-horarios .filters-card .form-control:focus,
+.gestion-horarios .filters-card .form-select:focus {
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.gestion-horarios .filters-card .btn-primary {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: none;
+  font-weight: 600;
+  padding: 10px 24px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+  transition: all 0.3s ease;
+}
+
+.gestion-horarios .filters-card .btn-primary:hover {
+  background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+  box-shadow: 0 6px 16px rgba(102, 126, 234, 0.4);
+  transform: translateY(-2px);
+}
+
+.gestion-horarios .filters-card .btn-outline-secondary {
+  border: 2px solid #6c757d;
+  color: #6c757d;
+  background: white;
+  font-weight: 600;
+  padding: 10px 16px;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+
+.gestion-horarios .filters-card .btn-outline-secondary:hover {
+  background: #6c757d;
+  color: white;
+  border-color: #6c757d;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(108, 117, 125, 0.3);
+}
+
+.gestion-horarios .filters-card .btn-outline-secondary:active {
+  transform: translateY(0);
+}
+
+.gestion-horarios .filters-card .gap-2 {
+  gap: 8px;
+}
+
+.gestion-horarios .filters-card .flex-fill {
+  flex: 1;
+}
+
+.gestion-horarios #infoFiltros {
+  background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+  border: none;
+  border-left: 4px solid #2196F3;
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin-top: 20px;
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.gestion-horarios #infoFiltros i {
+  color: #1976D2;
+  font-size: 1.2rem;
+}
+
+.gestion-horarios #textoFiltros {
+  color: #1565C0;
+  font-weight: 600;
+}
+
+/* ===============================
+   MENSAJE INFORMATIVO
+=================================*/
+
+.gestion-horarios .info-message {
+  background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+  border-left: 4px solid #2196F3;
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  color: #1565C0;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+}
+
+.gestion-horarios .info-message i {
+  font-size: 18px;
+}
+
+/* ===============================
+   ANIMACIONES
+=================================*/
+
+.gestion-horarios .fade-in {
+  animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===============================
+   RESPONSIVIDAD
+=================================*/
+
+@media (max-width: 1200px) {
+  .gestion-horarios .calendar-grid,
+  .gestion-horarios .calendar-month-grid {
+    gap: 6px;
+  }
+  
+  .gestion-horarios .calendar-day,
+  .gestion-horarios .calendar-day-cell {
+    min-height: 100px;
+    padding: 8px;
+  }
+  
+  .gestion-horarios .day-number {
+    font-size: 16px;
+  }
+  
+  .gestion-horarios .calendar-day-cell .day-number {
+    font-size: 18px;
+  }
+  
+  .alert-toast-container {
+    right: 16px;
+    max-width: 380px;
+  }
+}
+
+@media (max-width: 768px) {
+  .gestion-horarios .calendar-grid {
+    grid-template-columns: 60px repeat(7, 1fr);
+    gap: 4px;
+  }
+  
+  .gestion-horarios .calendar-month-grid {
+    gap: 4px;
+  }
+  
+  .gestion-horarios .calendar-day,
+  .gestion-horarios .calendar-day-cell {
+    min-height: 80px;
+    padding: 6px;
+  }
+  
+  .gestion-horarios .day-number {
+    font-size: 14px;
+  }
+  
+  .gestion-horarios .calendar-day-cell .day-number {
+    font-size: 16px;
+  }
+  
+  .gestion-horarios .calendar-header,
+  .gestion-horarios .calendar-day-header {
+    font-size: 11px;
+    padding: 8px;
+  }
+  
+  .gestion-horarios .week-number {
+    font-size: 16px;
+    padding: 10px 5px;
+  }
+  
+  .gestion-horarios .day-badge,
+  .gestion-horarios .schedule-badge {
+    font-size: 9px;
+    padding: 3px 6px;
+  }
+  
+  .gestion-horarios .schedule-time {
+    font-size: 10px;
+    padding: 4px 6px;
+  }
+  
+  .gestion-horarios .mini-input,
+  .gestion-horarios .mini-select {
+    font-size: 10px;
+    padding: 4px 6px;
+  }
+  
+  .alert-toast-container {
+    top: 16px;
+    right: 16px;
+    left: 16px;
+    max-width: none;
+  }
+  
+  .alert-toast {
+    padding: 16px 20px;
+  }
+  
+  /* Tarjeta de empleado responsive */
+  .gestion-horarios .info-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .gestion-horarios .info-item strong {
+    min-width: auto;
+    margin-bottom: 8px;
+  }
+  
+  .gestion-horarios .info-item span {
+    text-align: left;
+  }
+}
+
+@media (max-width: 576px) {
+  .gestion-horarios .calendar-grid,
+  .gestion-horarios .calendar-month-grid {
+    font-size: 10px;
+  }
+  
+  .gestion-horarios .calendar-day,
+  .gestion-horarios .calendar-day-cell {
+    min-height: 60px;
+    padding: 4px;
+  }
+  
+  .gestion-horarios .day-number {
+    font-size: 12px;
+    margin-bottom: 4px;
+  }
+  
+  .gestion-horarios .calendar-day-cell .day-number {
+    font-size: 14px;
+  }
+  
+  .gestion-horarios .employee-card,
+  .gestion-horarios .form-section {
+    padding: 20px;
+  }
+  
+  .alert-toast-header {
+    font-size: 1rem;
+  }
+  
+  .alert-toast-body {
+    font-size: 0.9rem;
+  }
+}
+
+/* ===============================
+   ESTADOS ADICIONALES
+=================================*/
+
+.gestion-horarios .calendar-day.loading,
+.gestion-horarios .calendar-day-cell.loading {
+  position: relative;
+  pointer-events: none;
+}
+
+.gestion-horarios .calendar-day.loading::after,
+.gestion-horarios .calendar-day-cell.loading::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ===============================
+   TABLA DE RESULTADOS
+=================================*/
+
+.gestion-horarios .table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.gestion-horarios .table thead {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.gestion-horarios .table thead th {
+  padding: 16px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-size: 0.85rem;
+  border: none;
+}
+
+.gestion-horarios .table thead th:first-child {
+  border-top-left-radius: 12px;
+}
+
+.gestion-horarios .table thead th:last-child {
+  border-top-right-radius: 12px;
+}
+
+.gestion-horarios .table tbody td {
+  padding: 16px;
+  vertical-align: middle;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.gestion-horarios .table-hover tbody tr {
+  transition: all 0.3s ease;
+}
+
+.gestion-horarios .table-hover tbody tr:hover {
+  background: linear-gradient(90deg, #f5f7fa 0%, #ffffff 100%);
+  transform: translateX(4px);
+  box-shadow: -4px 0 0 0 #667eea;
+}
+
+.gestion-horarios .table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* ===============================
+   ESTADO VACÍO
+=================================*/
+
+.gestion-horarios .empty-state {
+  text-align: center;
+  padding: 80px 20px;
+  color: #999;
+  background: linear-gradient(135deg, #f5f7fa 0%, #ffffff 100%);
+  border-radius: 16px;
+  border: 2px dashed #e0e0e0;
+}
+
+.gestion-horarios .empty-state i {
+  font-size: 5rem;
+  color: #ccc;
+  margin-bottom: 20px;
+  opacity: 0.5;
+}
+
+.gestion-horarios .empty-state h5 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #666;
+  margin-bottom: 12px;
+}
+
+.gestion-horarios .empty-state p {
+  font-size: 1rem;
+  color: #999;
+  margin: 0;
+}
+
+/* ===============================
+   TÍTULO PRINCIPAL
+=================================*/
+
+.gestion-horarios .d-flex.justify-content-between.align-items-center h2 {
+  font-weight: 700;
+  color: #333;
+  font-size: 3rem;
+  display: flex;
+  align-items: center;
+  margin: 0;
+}
+
+
+
+/* ===============================
+   BOTONES PRINCIPALES
+=================================*/
+
+.gestion-horarios .btn-outline-primary {
+  border: 2px solid #667eea;
+  color: #667eea;
+  background: transparent;
+}
+
+.gestion-horarios .btn-outline-primary:hover {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-color: transparent;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}

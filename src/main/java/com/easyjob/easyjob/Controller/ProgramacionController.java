@@ -35,6 +35,17 @@ public class ProgramacionController {
             if (empleado.isEmpty() || supervisor.isEmpty()) {
                 return ResponseEntity.badRequest().body("Empleado o Supervisor no encontrados.");
             }
+            
+         // 🔹 NUEVO: Verificar duplicado
+            boolean existeDuplicado = programacionService
+                .listarPorEmpleado(dto.getIdUsuario())
+                .stream()
+                .anyMatch(p -> p.getFecha().equals(dto.getFecha()));
+            
+            if (existeDuplicado) {
+                return ResponseEntity.badRequest()
+                    .body("Ya existe una programación para este empleado en la fecha " + dto.getFecha());
+            }
 
             // Crear entidad Programacion
             Programacion programacion = new Programacion();

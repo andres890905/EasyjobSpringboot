@@ -104,4 +104,22 @@ public class SucursalService {
         }
         return false;
     }
+    
+ // ✅ Obtener sucursales por ID de zona
+    public List<SucursalDTO> obtenerPorIdZona(Long idZona) {
+        return sucursalRepository.findByIdZona(idZona).stream()
+                .map(s -> {
+                    SucursalDTO dto = new SucursalDTO();
+                    dto.setIdSucursal(s.getId_sucursal());
+                    dto.setIdZona(s.getId_zona());
+                    dto.setNombreSucursal(s.getNombreSucursal());
+                    dto.setDireccion(s.getDireccion());
+                    dto.setCiudad(s.getCiudad());
+                    dto.setCorreo(s.getCorreo());
+                    dto.setTelefono(s.getTelefono());
+                    return dto;
+                })
+                .collect(Collectors.toList());
+    }
+
 }
